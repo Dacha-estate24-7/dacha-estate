@@ -155,11 +155,17 @@
   .empty{text-align:center;color:var(--muted);grid-column:1/-1;padding:40px}
 
   /* Random dachalar: 3 qator, chapdan o'ngga oqib turadi */
-  .rows{display:flex;flex-direction:column;gap:18px;margin:0 calc(50% - 50vw);overflow:hidden;padding:6px 0 10px;
-        -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-  .track{display:flex;gap:18px;width:max-content;animation:oqim var(--t,70s) linear infinite}
-  .row:hover .track,.row.pauza .track{animation-play-state:paused}
-  @keyframes oqim{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+  .rows{display:flex;flex-direction:column;gap:18px;margin:0 calc(50% - 50vw);padding:6px 0 10px;
+        -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+  .row,.strip{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;padding:4px 0}
+  .row::-webkit-scrollbar,.strip::-webkit-scrollbar{display:none}
+  .track{display:flex;gap:18px;width:max-content}
+  .strip{display:flex;gap:18px;margin:0 calc(50% - 50vw);padding:6px 24px 10px;scroll-snap-type:x mandatory;scroll-padding:0 24px}
+  .strip>.rc{scroll-snap-align:start}
+  .strip>.rc:first-child{margin-left:auto}.strip>.rc:last-child{margin-right:auto}
+  .rand #grid{display:block}
+  .strip-hint{margin-top:6px}
+  .aloqa{display:flex;flex-direction:column;gap:10px;margin-top:18px}.aloqa .btn{width:100%;justify-content:center;text-align:center}
   .rc{flex:0 0 300px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;transition:transform .3s,box-shadow .3s}
   .rc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.10)}
   .rc .photo{height:170px}
@@ -283,7 +289,7 @@
   }
   @media(max-width:600px){
     .wrap{padding:0 20px}
-    .gal{margin:-28px -20px 16px}.galtrack img{height:220px}.rows{gap:10px}.track{gap:10px}.rc{flex-basis:168px;border-radius:16px}.rc .photo{height:92px}.rc .owner{left:6px;top:6px;font-size:9.5px;padding:2px 9px 2px 2px;gap:5px}.rc .owner .mini{width:18px;height:18px;font-size:9px}.rc h4{font-size:14px}.rc .in{padding:9px 10px 10px}.rc .l{font-size:10px;margin:2px 0 7px}.rc .f{padding-top:7px}.rc .f b{font-size:12px}.rc .f b span{font-size:9.5px}.rc .f .btn{padding:5px 10px;font-size:11px}
+    .gal{margin:-28px -20px 16px}.galtrack img{height:220px}.rows{gap:10px}.track{gap:8px}.strip{gap:8px;padding:4px 12px 8px;scroll-padding:0 12px}.rc{flex:0 0 calc((100vw - 40px) / 3.15);border-radius:14px}.rc:hover{transform:none}.rc .photo{height:84px}.rc .owner{left:4px;top:4px;font-size:0;padding:2px;gap:0}.rc .owner .mini{width:20px;height:20px;font-size:9px}.rc .soni{font-size:9px;padding:2px 6px;right:4px;bottom:4px}.rc h4{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc .in{padding:7px 8px 8px}.rc .l{font-size:9.5px;margin:1px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc .f{display:block;padding-top:6px}.rc .f b{font-size:11.5px;white-space:nowrap}.rc .f b span{font-size:9px}.rc .f .btn{display:block;text-align:center;margin-top:6px;padding:5px 0;font-size:11px}
     .hero{padding:120px 0 70px}.hero h1{font-size:34px}.hero p{font-size:16px}.hero .lead{font-size:18px}
     section{padding:72px 0}#xodimlar{padding-top:104px}.rand{margin-top:6px;padding-top:16px}.randhead{margin-bottom:12px}.randhead h3{font-size:20px}.randhead p{font-size:12px}.team{padding-bottom:8px}.randhead .toolbar{margin:12px 0 0;padding:0}.head h2{font-size:36px}.head{margin-bottom:24px}
     .grid{grid-template-columns:1fr}
@@ -425,6 +431,8 @@ const DEMO_D = [
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toza = v => String(v ?? "").replace(/^@/, "").trim();
+/* Narx: 1200000 -> 1.200.000 */
+const narxF = v => { const d = String(v ?? "").replace(/\D/g, ""); return d ? d.replace(/\B(?=(\d{3})+(?!\d))/g, ".") : esc(v); };
 let xodimlar = [], dachalar = [];
 const byId = id => xodimlar.find(x => x.id === id);
 let tanlangan = "all";
@@ -601,7 +609,7 @@ function kichikKarta(d){
     <div class="in">
       <h4>${esc(d.nomi)}</h4>
       <div class="l">${esc(d.joy)}${kishi(d)}</div>
-      <div class="f"><b>${esc(d.narx)} so'm<span>1 sutka</span></b><span class="btn btn-line">Bron</span></div>
+      <div class="f"><b>${narxF(d.narx)} so'm<span>1 sutka</span></b><span class="btn btn-line">Bron</span></div>
     </div>
   </div>`;
 }
@@ -612,13 +620,51 @@ function renderRows(){
   const kop = a => { let r = a; while (r.length < 8) r = r.concat(a); return r; };
   $("#rows").innerHTML = [0,1,2].map(r => {
     const html = kop(shuffle(dachalar)).map(kichikKarta).join("");
-    return `<div class="row"><div class="track" style="--t:${tezlik[r]}s">${html}${html}</div></div>`;
+    return `<div class="row"><div class="track">${html}${html}</div></div>`;
   }).join("");
-  document.querySelectorAll("#rows .row").forEach(row => {
-    row.addEventListener("touchstart", () => row.classList.add("pauza"), { passive:true });
-    row.addEventListener("touchend", () => setTimeout(() => row.classList.remove("pauza"), 1500));
-  });
+  document.querySelectorAll("#rows .row").forEach((row, k) => oqimBosh(row, tezlik[k]));
 }
+/* Qator o'zi chapdan o'ngga oqadi, lekin qo'l bilan ham suriladi */
+let oqimlar = [];
+function surishQosh(row){
+  // kompyuterda sichqoncha bilan sudrash
+  let bos = null, sx = 0, sl = 0;
+  row.addEventListener("mousedown", e => { bos = true; row.dragged = false; sx = e.pageX; sl = row.scrollLeft; row.tegdi = performance.now(); e.preventDefault(); });
+  window.addEventListener("mousemove", e => { if (!bos) return; const dx = e.pageX - sx; if (Math.abs(dx) > 5) row.dragged = true; row.scrollLeft = sl - dx; row.tegdi = performance.now(); });
+  window.addEventListener("mouseup", () => { if (bos){ bos = null; row.tegdi = performance.now(); setTimeout(() => row.dragged = false, 50); } });
+  row.addEventListener("click", e => { if (row.dragged){ e.stopPropagation(); e.preventDefault(); } }, true);
+  const tegdi = () => row.tegdi = performance.now();
+  row.addEventListener("touchstart", () => { row.ushlab = true; tegdi(); }, { passive:true });
+  row.addEventListener("touchend", () => { row.ushlab = false; tegdi(); });
+  row.addEventListener("wheel", tegdi, { passive:true });
+}
+function oqimBosh(row, sekund){
+  surishQosh(row);
+  const track = row.firstElementChild;
+  row.tegdi = 0;
+  requestAnimationFrame(() => { row.scrollLeft = track.scrollWidth / 2; row.pos = row.scrollLeft; });
+  oqimlar.push({ row, track, sekund });
+}
+let oqimVaqt = 0;
+function oqimKadr(t){
+  const dt = oqimVaqt ? Math.min(t - oqimVaqt, 60) : 0; oqimVaqt = t;
+  oqimlar = oqimlar.filter(o => o.row.isConnected);
+  for (const o of oqimlar){
+    const r = o.row, yarim = o.track.scrollWidth / 2;
+    if (!yarim || r.offsetParent === null) continue;
+    const band = r.ushlab || r.matches(":hover") || t - r.tegdi < 1800;
+    if (band){ r.pos = r.scrollLeft; }
+    else {
+      if (Math.abs(r.scrollLeft - Math.round(r.pos)) > 2) r.pos = r.scrollLeft;
+      r.pos -= yarim / o.sekund * dt / 1000;   // chapdan o'ngga
+    }
+    // cheksiz aylanish
+    if (r.pos < 2) r.pos += yarim; else if (r.pos > yarim * 1.5) r.pos -= yarim;
+    if (!band || Math.abs(r.scrollLeft - r.pos) > yarim / 2) r.scrollLeft = r.pos;
+  }
+  requestAnimationFrame(oqimKadr);
+}
+requestAnimationFrame(oqimKadr);
 function renderGrid(){
   const hammasi = tanlangan === "all" || !byId(tanlangan);
   $("#rows").style.display = hammasi ? "" : "none";
@@ -631,21 +677,10 @@ function renderGrid(){
   const x = byId(tanlangan), list = dachalar.filter(d => d.xodim === tanlangan);
   $("#dTitle").innerHTML = `${esc(x.ism)}ning <em>variantlari</em>`;
   $("#dSub").textContent = `${x.ism}dan dacha oling — ${list.length} ta variant`;
-  $("#grid").innerHTML = list.length ? list.map(d => {
-    const i = dachalar.indexOf(d);
-    return `<div class="dacha">
-      <div class="photo" data-bron="${i}" style="cursor:pointer">${dachaRasm(d, i)}<div class="owner">${mini(x)}${esc(x.ism)}ning varianti</div>${(d.rasmlar || []).length > 1 ? `<span class="soni">${d.rasmlar.length} rasm</span>` : ""}</div>
-      <div class="body">
-        <h3>${esc(d.nomi)}</h3>
-        <div class="loc">${esc(d.joy)}${kishi(d)}${d.xona ? ` · ${esc(d.xona)} xona` : ""}</div>
-        <div class="feat">${(d.qulay || []).map(q => `<span>${esc(q)}</span>`).join("")}</div>
-        <div class="foot">
-          <div class="price"><b>${esc(d.narx)} so'm</b><span>1 sutka uchun</span></div>
-          <button class="btn btn-line" data-bron="${i}">Bron qilish</button>
-        </div>
-      </div>
-    </div>`;
-  }).join("") : `<div class="empty">Bu menejerda hozircha variant yo'q</div>`;
+  $("#grid").innerHTML = list.length
+    ? `<div class="strip">${list.map(kichikKarta).join("")}</div>${list.length > 3 ? `<div class="hint strip-hint">← Suring →</div>` : ""}`
+    : `<div class="empty">Bu menejerda hozircha variant yo'q</div>`;
+  const st = $("#grid .strip"); if (st) surishQosh(st);
 }
 
 /* ---------- Xodimlar karuseli ---------- */
@@ -724,35 +759,24 @@ function bron(i){
     ${galereya(d)}
     <div class="who">${mini(x)}<div><small>Menejeringiz</small>${esc(x.ism)}</div></div>
     <h3>${esc(d.nomi)}</h3>
-    <div class="sub">${esc(d.joy)} · ${esc(d.narx)} so'm / sutka</div>
+    <div class="sub">${esc(d.joy)} · ${narxF(d.narx)} so'm / sutka</div>
     ${(d.qulay || []).length ? `<div class="feat">${d.qulay.map(q => `<span>${esc(q)}</span>`).join("")}</div>` : ""}
-    <form id="bronForm">
-      <label>Ismingiz</label><input required id="fIsm" placeholder="Masalan: Alisher">
-      <label>Telefon raqam</label><input required id="fTel" type="tel" placeholder="+998 __ ___ __ __">
-      <div class="row2">
-        <div><label>Kelish</label><input required type="date" id="fDan"></div>
-        <div><label>Ketish</label><input required type="date" id="fGacha"></div>
-      </div>
-      <button class="btn btn-main" type="submit">${esc(x.ism)}ga so'rov yuborish</button>
-    </form>`;
-  $("#bronForm").addEventListener("submit", e => { e.preventDefault(); yubor(i); });
+    ${aloqa(d, x)}`;
   const gt = $("#box .galtrack"), gs = $("#box .galsoni");
   if (gt && gs) gt.addEventListener("scroll", () => { gs.textContent = `${Math.round(gt.scrollLeft / gt.clientWidth) + 1} / ${gt.children.length}`; });
   $("#modal").classList.add("show");
 }
-function yubor(i){
-  const d = dachalar[i], x = byId(d.xodim);
-  const matn = `Salom ${x.ism}! "${d.nomi}" dachasini bron qilmoqchiman.\nIsm: ${$("#fIsm").value}\nTel: ${$("#fTel").value}\nSana: ${$("#fDan").value} — ${$("#fGacha").value}`;
+/* Mijoz to'g'ridan-to'g'ri profil egasiga yozadi yoki qo'ng'iroq qiladi */
+function aloqa(d, x){
+  const matn = `Salom ${x.ism}! Saytda "${d.nomi}" dachasini ko'rdim (${d.joy}, ${narxF(d.narx)} so'm). Bo'sh kunlari bormi?`;
   const tg = toza(x.tg), tel = String(x.tel || "").replace(/[^\d+]/g, "");
-  $("#box").innerHTML = `
-    <button class="x" data-yop>✕</button>
-    <div class="ok">
-      <div class="big">✓</div>
-      <h3>So'rovingiz tayyor</h3>
-      <p class="sub">${esc(x.ism)} siz bilan tez orada bog'lanadi. Hoziroq yozishingiz ham mumkin.</p>
-      ${tg ? `<a class="btn btn-main" style="width:100%" target="_blank" rel="noopener" href="https://t.me/${encodeURIComponent(tg)}?text=${encodeURIComponent(matn)}">Telegramda yozish</a>` : ""}
-      ${tel ? `<a class="btn btn-line" style="width:100%;margin-top:10px" href="tel:${tel}">Qo'ng'iroq qilish · ${esc(x.tel)}</a>` : ""}
-    </div>`;
+  const ofis = "+998951475555";
+  return `<div class="aloqa">
+    ${tg ? `<a class="btn btn-main" target="_blank" rel="noopener" href="https://t.me/${encodeURIComponent(tg)}?text=${encodeURIComponent(matn)}">✈️ Telegramda yozish</a>` : ""}
+    ${tel ? `<a class="btn ${tg ? "btn-line" : "btn-main"}" href="tel:${tel}">📞 Qo'ng'iroq qilish · ${esc(x.tel)}</a>` : ""}
+    ${!tg && !tel ? `<a class="btn btn-main" href="tel:${ofis}">📞 Qo'ng'iroq qilish · +998 95 147 55 55</a>` : ""}
+    <p class="sub" style="text-align:center;margin-top:4px">${esc(x.ism)} bilan to'g'ridan-to'g'ri bog'lanasiz</p>
+  </div>`;
 }
 function yop(){ $("#modal").classList.remove("show"); }
 $("#modal").addEventListener("click", e => { if (e.target.id === "modal" || e.target.closest("[data-yop]")) yop(); });
@@ -869,7 +893,7 @@ async function kabinetKorsat(){
             <label class="fl">Dacha nomi *</label><input class="fi" id="dNomi" required maxlength="60" placeholder="Masalan: Chorvoq Villa">
             <label class="fl">Joylashuvi</label><input class="fi" id="dJoy" maxlength="60" placeholder="Bo'stonliq, Chorvoq">
             <div class="row3">
-              <div><label class="fl">Narxi (so'm/sutka)</label><input class="fi" id="dNarx" inputmode="numeric" maxlength="20" placeholder="2 500 000"></div>
+              <div><label class="fl">Narxi (so'm/sutka)</label><input class="fi" id="dNarx" inputmode="numeric" maxlength="20" placeholder="1.200.000"></div>
               <div><label class="fl">Necha kishi</label><input class="fi" id="dOdam" type="number" min="1" max="500" placeholder="15"></div>
               <div><label class="fl">Xonalar</label><input class="fi" id="dXona" type="number" min="1" max="100" placeholder="4"></div>
             </div>
@@ -934,6 +958,7 @@ async function kabinetKorsat(){
     }
     thumbsChiz();
   };
+  $("#dNarx").oninput = e => { const d = e.target.value.replace(/\D/g, ""); e.target.value = d ? d.replace(/\B(?=(\d{3})+(?!\d))/g, ".") : ""; };
   $("#dForm").onsubmit = async e => {
     e.preventDefault(); const btn = $("#dForm button[type=submit]"); band(btn, "Joylanmoqda…");
     try {
@@ -960,7 +985,7 @@ async function kabinetKorsat(){
 function postQator(d, k, egaIsm){
   return `<div class="myp">
     <div class="mph">${dachaRasm({ ...d, photo:d.photo_url }, k)}</div>
-    <div class="mpb"><b>${esc(d.nomi)}</b><span>${egaIsm ? esc(egaIsm) + " · " : ""}${esc(d.joy)} · ${esc(d.narx)} so'm</span></div>
+    <div class="mpb"><b>${esc(d.nomi)}</b><span>${egaIsm ? esc(egaIsm) + " · " : ""}${esc(d.joy)} · ${narxF(d.narx)} so'm</span></div>
     <button class="btn btn-line sm del" data-del="${esc(d.id)}">O'chirish</button>
   </div>`;
 }
