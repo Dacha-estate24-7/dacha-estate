@@ -157,9 +157,11 @@
   /* Random dachalar: 3 qator, chapdan o'ngga oqib turadi */
   .rows{display:flex;flex-direction:column;gap:18px;margin:0 calc(50% - 50vw);padding:6px 0 10px;
         -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-  .row,.strip{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;padding:4px 0}
-  .row::-webkit-scrollbar,.strip::-webkit-scrollbar{display:none}
-  .track{display:flex;gap:18px;width:max-content}
+  .row{overflow:hidden;touch-action:pan-y;cursor:grab;padding:4px 0;user-select:none;-webkit-user-select:none}
+  .strip{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab}
+  .strip::-webkit-scrollbar{display:none}
+  .track{display:flex;gap:18px;width:max-content;will-change:transform}
+  .row img{-webkit-user-drag:none;pointer-events:none}
   .strip{display:flex;gap:18px;margin:0 calc(50% - 50vw);padding:6px 24px 10px;scroll-snap-type:x mandatory;scroll-padding:0 24px}
   .strip>.rc{scroll-snap-align:start}
   .strip>.rc:first-child{margin-left:auto}.strip>.rc:last-child{margin-right:auto}
@@ -289,7 +291,7 @@
   }
   @media(max-width:600px){
     .wrap{padding:0 20px}
-    .gal{margin:-28px -20px 16px}.galtrack img{height:220px}.rows{gap:10px}.track{gap:8px}.strip{gap:8px;padding:4px 12px 8px;scroll-padding:0 12px}.rc{flex:0 0 calc((100vw - 40px) / 3.15);border-radius:14px}.rc:hover{transform:none}.rc .photo{height:84px}.rc .owner{left:4px;top:4px;font-size:0;padding:2px;gap:0}.rc .owner .mini{width:20px;height:20px;font-size:9px}.rc .soni{font-size:9px;padding:2px 6px;right:4px;bottom:4px}.rc h4{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc .in{padding:7px 8px 8px}.rc .l{font-size:9.5px;margin:1px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc .f{display:block;padding-top:6px}.rc .f b{font-size:11.5px;white-space:nowrap}.rc .f b span{font-size:9px}.rc .f .btn{display:block;text-align:center;margin-top:6px;padding:5px 0;font-size:11px}
+    .gal{margin:-28px -20px 16px}.galtrack img{height:220px}.rows{gap:10px}.track{gap:8px}.strip{gap:8px;padding:4px 12px 8px;scroll-padding:0 12px}.rc{flex:0 0 calc((100vw - 40px) / 3.15);border-radius:14px}.rc:hover{transform:none}.rc .photo{height:84px}.rc .owner{left:4px;top:4px;font-size:0;padding:2px;gap:0}.rc .owner .mini{width:20px;height:20px;font-size:9px}.rc .soni{font-size:9px;padding:2px 6px;right:4px;bottom:4px}.rc h4{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc .in{padding:7px 8px 8px}.rc .l{font-size:9.5px;margin:1px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc .f{display:block;padding-top:6px}.rc .f b{font-size:11.5px;white-space:nowrap}.rc .f b span{font-size:9px}.rc .f .btn{display:block;text-align:center;margin-top:6px;padding:5px 0;font-size:10.5px;white-space:nowrap}
     .hero{padding:120px 0 70px}.hero h1{font-size:34px}.hero p{font-size:16px}.hero .lead{font-size:18px}
     section{padding:72px 0}#xodimlar{padding-top:104px}.rand{margin-top:6px;padding-top:16px}.randhead{margin-bottom:12px}.randhead h3{font-size:20px}.randhead p{font-size:12px}.team{padding-bottom:8px}.randhead .toolbar{margin:12px 0 0;padding:0}.head h2{font-size:36px}.head{margin-bottom:24px}
     .grid{grid-template-columns:1fr}
@@ -345,7 +347,7 @@
     <div id="dachalar" class="rand">
       <div class="randhead">
         <h3 id="dTitle">Random <em>dacha tanlang</em></h3>
-        <p id="dSub">Yoqqan dachani bosing — bron qilasiz</p>
+        <p id="dSub">Yoqqan dachani bosing yoki to'g'ridan-to'g'ri telefon qiling</p>
         <div class="toolbar" id="toolbar"></div>
       </div>
       <div class="rows" id="rows"></div>
@@ -602,6 +604,7 @@ function renderToolbar(){
 }
 function shuffle(a){ a = a.slice(); for (let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
 
+const telRaqam = x => String(x.tel || "").replace(/[^\d+]/g, "") || "+998951475555";
 function kichikKarta(d){
   const x = byId(d.xodim), i = dachalar.indexOf(d);
   return `<div class="rc" data-bron="${i}">
@@ -609,13 +612,13 @@ function kichikKarta(d){
     <div class="in">
       <h4>${esc(d.nomi)}</h4>
       <div class="l">${esc(d.joy)}${kishi(d)}</div>
-      <div class="f"><b>${narxF(d.narx)} so'm<span>1 sutka</span></b><span class="btn btn-line">Bron</span></div>
+      <div class="f"><b>${narxF(d.narx)} so'm<span>1 sutka</span></b><a class="btn btn-line" href="tel:${telRaqam(x)}">📞 Telefon qilish</a></div>
     </div>
   </div>`;
 }
 function renderRows(){
   if (!dachalar.length){ $("#rows").innerHTML = `<p class="empty">Hozircha dachalar qo'shilmagan</p>`; return; }
-  const tezlik = [80, 95, 70];
+  const tezlik = [16, 21, 13]; // px / soniya — sekin, silliq
   // kartalar kam bo'lsa, qator bo'sh qolmasligi uchun takrorlaymiz
   const kop = a => { let r = a; while (r.length < 8) r = r.concat(a); return r; };
   $("#rows").innerHTML = [0,1,2].map(r => {
@@ -638,40 +641,69 @@ function surishQosh(row){
   row.addEventListener("touchend", () => { row.ushlab = false; tegdi(); });
   row.addEventListener("wheel", tegdi, { passive:true });
 }
-function oqimBosh(row, sekund){
-  surishQosh(row);
+/* Silliq oqim: GPU transform bilan, barmoq bilan surish + inersiya */
+function oqimBosh(row, v){
   const track = row.firstElementChild;
-  row.tegdi = 0;
-  requestAnimationFrame(() => { row.scrollLeft = track.scrollWidth / 2; row.pos = row.scrollLeft; });
-  oqimlar.push({ row, track, sekund });
+  const o = { row, track, v, x: 0, tez: 0, ushlab: false, kut: 0, k: 1 };
+  let sx = 0, sy = 0, bx = 0, yon = null, oxirgi = 0, oxVaqt = 0;
+  const bosh = (px, py) => { o.ushlab = true; o.tez = 0; sx = px; sy = py; bx = o.x; yon = null; oxirgi = px; oxVaqt = performance.now(); row.dragged = false; };
+  const yur = (px, py, e) => {
+    if (!o.ushlab) return;
+    const dx = px - sx, dy = py - sy;
+    if (yon === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) yon = Math.abs(dx) > Math.abs(dy);
+    if (!yon) return;
+    if (e && e.cancelable) e.preventDefault();
+    row.dragged = true;
+    o.x = bx + dx;
+    const t = performance.now(), dt = t - oxVaqt;
+    if (dt > 0) o.tez = 0.8 * ((px - oxirgi) / dt * 1000) + 0.2 * o.tez;
+    oxirgi = px; oxVaqt = t;
+  };
+  const tug = () => { if (!o.ushlab) return; o.ushlab = false; o.kut = performance.now() + 1500; o.k = 0; if (!row.dragged) o.tez = 0; setTimeout(() => row.dragged = false, 60); };
+  row.addEventListener("touchstart", e => bosh(e.touches[0].clientX, e.touches[0].clientY), { passive:true });
+  row.addEventListener("touchmove", e => yur(e.touches[0].clientX, e.touches[0].clientY, e), { passive:false });
+  row.addEventListener("touchend", tug); row.addEventListener("touchcancel", tug);
+  row.addEventListener("mousedown", e => { bosh(e.clientX, e.clientY); e.preventDefault(); });
+  window.addEventListener("mousemove", e => yur(e.clientX, e.clientY));
+  window.addEventListener("mouseup", tug);
+  row.addEventListener("click", e => { if (row.dragged){ e.stopPropagation(); e.preventDefault(); } }, true);
+  row.addEventListener("mouseenter", () => o.hover = true);
+  row.addEventListener("mouseleave", () => { o.hover = false; o.kut = performance.now() + 300; o.k = 0; });
+  oqimlar.push(o);
 }
 let oqimVaqt = 0;
 function oqimKadr(t){
-  const dt = oqimVaqt ? Math.min(t - oqimVaqt, 60) : 0; oqimVaqt = t;
+  const dt = oqimVaqt ? Math.min(t - oqimVaqt, 50) / 1000 : 0; oqimVaqt = t;
   oqimlar = oqimlar.filter(o => o.row.isConnected);
   for (const o of oqimlar){
-    const r = o.row, yarim = o.track.scrollWidth / 2;
-    if (!yarim || r.offsetParent === null) continue;
-    const band = r.ushlab || r.matches(":hover") || t - r.tegdi < 1800;
-    if (band){ r.pos = r.scrollLeft; }
-    else {
-      if (Math.abs(r.scrollLeft - Math.round(r.pos)) > 2) r.pos = r.scrollLeft;
-      r.pos -= yarim / o.sekund * dt / 1000;   // chapdan o'ngga
+    const yarim = o.track.scrollWidth / 2;
+    if (!yarim) continue;
+    if (!o.ushlab){
+      // qo'yib yuborilgach inersiya bilan sekinlashadi
+      if (Math.abs(o.tez) > 5){ o.x += o.tez * dt; o.tez *= Math.pow(0.04, dt); }
+      else {
+        o.tez = 0;
+        if (!o.hover && t > o.kut){ o.k = Math.min(1, o.k + dt / 1.2); }  // asta-sekin tezlashadi
+        else o.k = 0;
+        o.x += o.v * o.k * dt;   // chapdan o'ngga
+      }
     }
     // cheksiz aylanish
-    if (r.pos < 2) r.pos += yarim; else if (r.pos > yarim * 1.5) r.pos -= yarim;
-    if (!band || Math.abs(r.scrollLeft - r.pos) > yarim / 2) r.scrollLeft = r.pos;
+    while (o.x > 0) o.x -= yarim;
+    while (o.x < -yarim) o.x += yarim;
+    o.track.style.transform = `translate3d(${o.x.toFixed(2)}px,0,0)`;
   }
   requestAnimationFrame(oqimKadr);
 }
 requestAnimationFrame(oqimKadr);
+
 function renderGrid(){
   const hammasi = tanlangan === "all" || !byId(tanlangan);
   $("#rows").style.display = hammasi ? "" : "none";
   $("#grid").style.display = hammasi ? "none" : "";
   if (hammasi){
     $("#dTitle").innerHTML = "Random <em>dacha tanlang</em>";
-    $("#dSub").textContent = "Yoqqan dachani bosing — bron qilasiz";
+    $("#dSub").textContent = "Yoqqan dachani bosing yoki to'g'ridan-to'g'ri telefon qiling";
     renderRows(); return;
   }
   const x = byId(tanlangan), list = dachalar.filter(d => d.xodim === tanlangan);
@@ -741,6 +773,7 @@ function tanla(id, siljit = true){
 }
 document.addEventListener("click", e => {
   const t = e.target.closest("[data-tanla]"); if (t) tanla(t.dataset.tanla);
+  if (e.target.closest('a[href^="tel:"]')) return;
   const b = e.target.closest("[data-bron]"); if (b) bron(+b.dataset.bron);
 });
 
