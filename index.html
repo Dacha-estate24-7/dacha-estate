@@ -1143,7 +1143,7 @@ function sur(yon){
 }
 /* ---------- Karusel o'zi sekin aylanib turadi (o'ngga, oxirida — chapga) ---------- */
 const avto = { yon: 1, kut: 0, ish: false };
-function sekinSur(el, dur = 1400){
+function sekinSur(el, dur = 1600){
   if (!el) return;
   const bosh = team.scrollLeft, oxir = el.offsetLeft + el.offsetWidth/2 - team.clientWidth/2, t0 = performance.now();
   team.style.scrollSnapType = "none"; avto.ish = true;
@@ -1152,11 +1152,11 @@ function sekinSur(el, dur = 1400){
     const k = Math.min(1, (t - t0)/dur);
     team.scrollLeft = bosh + (oxir - bosh)*ease(k);
     if (k < 1 && avto.ish) requestAnimationFrame(qadam);
-    else { team.style.scrollSnapType = ""; avto.ish = false; }
+    else { if (avto.ish) team.scrollLeft = oxir; avto.ish = false; }   // "tortish"ni qayta yoqmaymiz — ikkinchi silkinish bo'lmaydi
   };
   requestAnimationFrame(qadam);
 }
-function avtoTegildi(){ avto.kut = performance.now() + 7000; avto.ish = false; team.style.scrollSnapType = ""; }
+function avtoTegildi(){ avto.kut = performance.now() + 7000; avto.ish = false; team.style.scrollSnapType = ""; }   // qo'l tegsa — oddiy holat
 ["touchstart", "mousedown", "wheel"].forEach(ev => team.addEventListener(ev, avtoTegildi, { passive:true }));
 $("#sl").addEventListener("click", avtoTegildi); $("#sr").addEventListener("click", avtoTegildi);
 setInterval(() => {
