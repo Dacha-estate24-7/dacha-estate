@@ -1141,6 +1141,35 @@ function sur(yon){
   const items = [...team.querySelectorAll(".member")], c = items.findIndex(m => m.classList.contains("center"));
   markazgaOl(items[Math.min(items.length-1, Math.max(0, c + yon))]);
 }
+/* ---------- Karusel o'zi sekin aylanib turadi (o'ngga, oxirida — chapga) ---------- */
+const avto = { yon: 1, kut: 0, ish: false };
+function sekinSur(el, dur = 1400){
+  if (!el) return;
+  const bosh = team.scrollLeft, oxir = el.offsetLeft + el.offsetWidth/2 - team.clientWidth/2, t0 = performance.now();
+  team.style.scrollSnapType = "none"; avto.ish = true;
+  const ease = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3)/2;
+  const qadam = t => {
+    const k = Math.min(1, (t - t0)/dur);
+    team.scrollLeft = bosh + (oxir - bosh)*ease(k);
+    if (k < 1 && avto.ish) requestAnimationFrame(qadam);
+    else { team.style.scrollSnapType = ""; avto.ish = false; }
+  };
+  requestAnimationFrame(qadam);
+}
+function avtoTegildi(){ avto.kut = performance.now() + 7000; avto.ish = false; team.style.scrollSnapType = ""; }
+["touchstart", "mousedown", "wheel"].forEach(ev => team.addEventListener(ev, avtoTegildi, { passive:true }));
+$("#sl").addEventListener("click", avtoTegildi); $("#sr").addEventListener("click", avtoTegildi);
+setInterval(() => {
+  if (document.hidden || performance.now() < avto.kut || avto.ish) return;
+  if (tanlangan !== "all" || (typeof qidiruv !== "undefined" && qidiruv)) return;          // tanlangan bo'lsa — to'xtaydi
+  if (document.getElementById("salom") || $("#modal").classList.contains("show") || kab.classList.contains("show")) return;
+  const r = team.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;   // ko'rinmasa — kutadi
+  const items = [...team.querySelectorAll(".member")]; if (items.length < 2) return;
+  let c = items.findIndex(m => m.classList.contains("center"));
+  if (c + avto.yon > items.length - 1 || c + avto.yon < 0) avto.yon *= -1;
+  sekinSur(items[c + avto.yon]);
+}, 3200);
+
 function olchamlar(){
   const markaz = team.scrollLeft + team.clientWidth/2;
   let eng = null, engMasofa = 1e9;
@@ -1701,8 +1730,18 @@ function xodimTahrir(x, keyin){
 }
 
 /* ---------- Yuklash va manzil (#kabinet, #x-...) ---------- */
+/* Mashhurlik bo'yicha tartib: layklar + qo'ng'iroqlar + izohlar (postlari bo'yicha) + obunachilar */
+function ball(x){
+  let n = oSoni(x.id) * 3;                                   // obunachi — eng qadrli
+  for (const d of dachalar) if (d.xodim === x.id) n += lSoni(d.id) + qSoni(d.id) * 2 + iSoni(d.id);
+  return n;
+}
+function tartibla(){
+  const asl = new Map(xodimlar.map((x, i) => [x.id, i]));
+  xodimlar.sort((a, b) => ball(b) - ball(a) || asl.get(a.id) - asl.get(b.id));
+}
 async function yangila(){
-  try { const [r] = await Promise.all([api.hammasi(), reakYukla()]); xodimlar = r.x; dachalar = r.d; }
+  try { const [r] = await Promise.all([api.hammasi(), reakYukla()]); xodimlar = r.x; dachalar = r.d; tartibla(); }
   catch (e) { console.error(e); $("#xato").textContent = "Ma'lumotlarni yuklab bo'lmadi. Internetni tekshiring yoki birozdan so'ng qayta oching."; $("#xato").hidden = false; }
   if (tanlangan !== "all" && !byId(tanlangan)) tanlangan = "all";
   const joy = team.scrollLeft;
@@ -1719,8 +1758,9 @@ window.addEventListener("hashchange", manzil);
 
 (async () => {
   await yangila();
-  const ikkinchi = team.querySelectorAll(".member")[1] || team.querySelector(".member");
-  requestAnimationFrame(() => { markazgaOl(ikkinchi, false); olchamlar(); manzil(); });
+  // eng mashhur xodim birinchi turadi va sayt aynan undan boshlanadi
+  const birinchi = team.querySelector(".member");
+  requestAnimationFrame(() => { markazgaOl(birinchi, false); olchamlar(); manzil(); });
 })();
 }
 </script>
