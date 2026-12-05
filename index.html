@@ -359,6 +359,14 @@
   @keyframes skirp{0%,100%{box-shadow:0 12px 30px rgba(0,0,0,.18),0 0 0 0 rgba(168,138,85,.5)}50%{box-shadow:0 12px 30px rgba(0,0,0,.18),0 0 0 12px rgba(168,138,85,0)}}
   #salom.ket .skir{opacity:0!important;transition:opacity .25s}
   @media (prefers-reduced-motion:reduce){#salom *{animation-duration:.01s!important;animation-delay:0s!important}}
+  /* Qidiruv */
+  .qidir{display:flex;align-items:center;gap:8px;max-width:360px;margin:12px auto 2px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 6px 0 14px;box-shadow:0 4px 14px rgba(0,0,0,.05);color:var(--muted);transition:border-color .2s,box-shadow .2s}
+  .qidir:focus-within{border-color:var(--gold);box-shadow:0 6px 24px rgba(168,138,85,.18)}
+  .qidir input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;padding:8px 0;color:var(--ink)}
+  .qidir input::-webkit-search-cancel-button{display:none}
+  .qidir button{border:0;background:#f1efea;color:#555;width:24px;height:24px;font-size:11px;border-radius:50%;cursor:pointer;font-size:13px}
+  @media (max-width:640px){.qidir{max-width:290px}.qidir input{font-size:16px;transform:scale(.9);transform-origin:left center}}
+  .qnat mark{background:rgba(168,138,85,.25);color:inherit;border-radius:3px;padding:0 1px}
   /* Musiqa tugmasi */
   .hongi{display:flex;align-items:center;gap:8px}
   .ovoz{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#1a1a1a;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:background .2s,color .2s}
@@ -588,6 +596,11 @@
       <div class="randhead">
         <h3 id="dTitle">Random <em>dacha tanlang</em></h3>
         <p id="dSub">Yoqqan dachani bosing yoki to'g'ridan-to'g'ri telefon qiling</p>
+        <label class="qidir">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <input id="qidir" type="search" placeholder="Dacha qidirish…" autocomplete="off" enterkeyhint="search">
+          <button type="button" id="qToz" aria-label="Tozalash" hidden>✕</button>
+        </label>
         <div class="toolbar" id="toolbar"></div>
       </div>
       <div class="rows" id="rows"></div>
@@ -1070,7 +1083,36 @@ function oqimKadr(t){
 }
 requestAnimationFrame(oqimKadr);
 
+/* ---------- Qidiruv (dacha nomi / joyi bo'yicha) ---------- */
+let qidiruv = "";
+const KIR = {"а":"a","б":"b","в":"v","г":"g","д":"d","е":"e","ё":"yo","ж":"j","з":"z","и":"i","й":"y","к":"k","л":"l","м":"m","н":"n","о":"o","п":"p","р":"r","с":"s","т":"t","у":"u","ф":"f","х":"x","ц":"s","ч":"ch","ш":"sh","щ":"sh","ъ":"","ы":"i","ь":"","э":"e","ю":"yu","я":"ya","ў":"o","қ":"q","ғ":"g","ҳ":"h"};
+const norm = v => String(v || "").toLowerCase().replace(/[а-яёўқғҳ]/g, c => KIR[c] ?? c).replace(/[ʻʼ'`’‘]/g, "").replace(/q/g, "k").replace(/x/g, "h").replace(/\s+/g, " ").trim();
+function qidiruvKorsat(){
+  const q = norm(qidiruv), sozlar = q.split(" ").filter(Boolean);
+  const list = dachalar.filter(d => { const m = norm(d.nomi + " " + d.joy + " " + (byId(d.xodim)?.ism || "")); return sozlar.every(s => m.includes(s)); });
+  $("#rows").style.display = "none"; $("#grid").style.display = "";
+  $("#dTitle").innerHTML = `Qidiruv <em>natijalari</em>`;
+  $("#dSub").textContent = list.length ? `«${qidiruv.trim()}» — ${list.length} ta dacha topildi` : `«${qidiruv.trim()}» bo'yicha hech narsa topilmadi`;
+  $("#toolbar").innerHTML = `<button class="chip on" data-qtoz>← Barcha dachalar</button>`;
+  $("#grid").innerHTML = list.length
+    ? `<div class="strip qnat">${list.map(kichikKarta).join("")}</div>${list.length > 3 ? `<div class="hint strip-hint">← Suring →</div>` : ""}`
+    : `<div class="empty">Boshqa nom bilan qidirib ko'ring yoki dachalarni surib tanlang</div>`;
+  const st = $("#grid .strip"); if (st) surishQosh(st);
+}
+function qidiruvToz(){ qidiruv = ""; $("#qidir").value = ""; $("#qToz").hidden = true; renderToolbar(); renderGrid(); }
+{
+  let tq = 0;
+  $("#qidir").addEventListener("input", e => {
+    $("#qToz").hidden = !e.target.value;
+    clearTimeout(tq); tq = setTimeout(() => { qidiruv = e.target.value; if (!norm(qidiruv)) return qidiruvToz(); qidiruvKorsat(); }, 180);
+  });
+  $("#qidir").addEventListener("keydown", e => { if (e.key === "Enter"){ e.preventDefault(); e.target.blur(); } });
+  $("#qToz").addEventListener("click", () => { qidiruvToz(); $("#qidir").focus(); });
+  document.addEventListener("click", e => { if (e.target.closest("[data-qtoz]")) qidiruvToz(); });
+}
+
 function renderGrid(){
+  if (norm(qidiruv)) return qidiruvKorsat();
   const hammasi = tanlangan === "all" || !byId(tanlangan);
   $("#rows").style.display = hammasi ? "" : "none";
   $("#grid").style.display = hammasi ? "none" : "";
@@ -1122,7 +1164,7 @@ team.addEventListener("scroll", () => {
   // surish to'xtaganda o'rtadagi menejerning dachalari chiqadi
   clearTimeout(toxta);
   toxta = setTimeout(() => {
-    if (tanlangan === "all") return;
+    if (tanlangan === "all" || norm(qidiruv)) return;
     const c = team.querySelector(".member.center");
     if (c && c.dataset.id !== tanlangan && byId(c.dataset.id)){ tanlangan = c.dataset.id; renderToolbar(); renderGrid(); history.replaceState(null, "", "#x-" + tanlangan); }
   }, 180);
@@ -1149,6 +1191,7 @@ $("#sl").addEventListener("click", () => sur(-1));
 $("#sr").addEventListener("click", () => sur(1));
 
 function tanla(id, siljit = true){
+  if (qidiruv){ qidiruv = ""; $("#qidir").value = ""; $("#qToz").hidden = true; }
   tanlangan = id; renderToolbar(); renderGrid();
   if (id !== "all") markazgaOl(team.querySelector(`.member[data-id="${CSS.escape(id)}"]`));
   if (siljit) $("#dachalar").scrollIntoView({ behavior:"smooth" });
