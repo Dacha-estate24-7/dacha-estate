@@ -167,6 +167,28 @@
   .strip>.rc:first-child{margin-left:auto}.strip>.rc:last-child{margin-right:auto}
   .rand #grid{display:block}
   .strip-hint{margin-top:6px}
+  .qs{display:block;font-size:12px;color:#2e7d4f;margin:-6px 0 10px}
+  .qs[hidden]{display:none}
+  .box .qs{font-size:13.5px;margin:6px 0 0}
+  .rc .f b.kel{color:var(--gold,#a8894f)}
+  .kelq{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--muted);cursor:pointer}
+  .kelq input{width:16px;height:16px;accent-color:#1a1a1a}
+  #dNarx:disabled{opacity:.5}
+  /* Layk va obuna */
+  .lk{position:absolute;right:10px;top:10px;z-index:3;display:inline-flex;align-items:center;gap:4px;border:0;border-radius:999px;padding:4px 10px 4px 8px;background:rgba(255,255,255,.92);color:#1a1a1a;font:500 12.5px var(--sans,inherit);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  .lk i{font-style:normal;font-size:15px;line-height:1;color:#b9b2a6;transition:color .2s}
+  .lk.on i{color:#e0245e}
+  .lk.pop i{animation:yurak .45s ease}
+  @keyframes yurak{0%{transform:scale(1)}35%{transform:scale(1.45)}70%{transform:scale(.9)}100%{transform:scale(1)}}
+  .lk.katta{position:static;box-shadow:none;border:1px solid var(--line);background:#fff;padding:7px 14px 7px 12px;font-size:14px}
+  .lk.katta i{font-size:19px}
+  .box .who .obq{margin-top:6px}.box .who .ob{margin:0;padding:6px 12px;font-size:12.5px}
+  .box .sarlavha{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .ob{margin-left:auto;border:1px solid #1a1a1a;background:#1a1a1a;color:#fff;border-radius:999px;padding:8px 14px;font:500 13px var(--sans,inherit);cursor:pointer;white-space:nowrap}
+  .ob.on{background:#fff;color:#1a1a1a;border-color:var(--line)}
+  .ob.chip{margin-left:8px}
+  #toolbar{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+  #toolbar .ob.chip{margin-left:0}
   .aloqa{display:flex;flex-direction:column;gap:10px;margin-top:18px}.aloqa .btn{width:100%;justify-content:center;text-align:center}
   .rc{flex:0 0 300px;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;transition:transform .3s,box-shadow .3s}
   .rc:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.10)}
@@ -270,7 +292,17 @@
   .gal{position:relative;margin:-34px -30px 18px;border-radius:28px 28px 0 0;overflow:hidden}
   .galtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
   .galtrack::-webkit-scrollbar{display:none}
-  .galtrack img{flex:0 0 100%;width:100%;height:260px;object-fit:cover;scroll-snap-align:start}
+  .gal{background:#0e0e0e}
+  .galtrack img{flex:0 0 100%;width:100%;height:min(62vh,480px);object-fit:contain;background:#0e0e0e;scroll-snap-align:start;cursor:zoom-in}
+  .galkat{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:3px 10px;border-radius:999px;cursor:pointer}
+  #ekran{position:fixed;inset:0;z-index:200;background:#000;display:none}
+  #ekran.show{display:block}
+  #ekran .etrack{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  #ekran .etrack::-webkit-scrollbar{display:none}
+  #ekran .eslide{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;scroll-snap-align:start}
+  #ekran img{max-width:100%;max-height:100%;object-fit:contain}
+  #ekran .ex{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px;cursor:pointer}
+  #ekran .esoni{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);color:#fff;background:rgba(255,255,255,.15);padding:4px 12px;border-radius:999px;font-size:13px}
   .galsoni{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:3px 10px;border-radius:999px}
   .soni{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 9px;border-radius:999px}
   .box .feat{margin:4px 0 6px}
@@ -291,7 +323,7 @@
   }
   @media(max-width:600px){
     .wrap{padding:0 20px}
-    .gal{margin:-28px -20px 16px}.galtrack img{height:220px}.rows{gap:10px}.track{gap:8px}.strip{gap:8px;padding:4px 12px 8px;scroll-padding:0 12px}.rc{flex:0 0 calc((100vw - 40px) / 3.15);border-radius:14px}.rc:hover{transform:none}.rc .photo{height:84px}.rc .owner{left:4px;top:4px;font-size:0;padding:2px;gap:0}.rc .owner .mini{width:20px;height:20px;font-size:9px}.rc .soni{font-size:9px;padding:2px 6px;right:4px;bottom:4px}.rc h4{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc .in{padding:7px 8px 8px}.rc .l{font-size:9.5px;margin:1px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc .f{display:block;padding-top:6px}.rc .f b{font-size:11.5px;white-space:nowrap}.rc .f b span{font-size:9px}.rc .f .btn{display:block;text-align:center;margin-top:6px;padding:5px 0;font-size:10.5px;white-space:nowrap}
+    .gal{margin:-28px -20px 16px}.galtrack img{height:min(58vh,440px)}.rows{gap:10px}.track{gap:8px}.strip{gap:8px;padding:4px 12px 8px;scroll-padding:0 12px}.rc{flex:0 0 calc((100vw - 40px) / 3.15);border-radius:14px}.rc:hover{transform:none}.rc .photo{height:84px}.rc .owner{left:4px;top:4px;font-size:0;padding:2px;gap:0}.rc .owner .mini{width:20px;height:20px;font-size:9px}.rc .soni{font-size:9px;padding:2px 6px;right:4px;bottom:4px}.rc .qs{font-size:9px;margin:-4px 0 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc .lk{right:4px;top:4px;padding:2px 7px 2px 5px;font-size:10.5px;gap:3px}.rc .lk i{font-size:12px}.box .who .ob{padding:7px 11px;font-size:12px}.rc h4{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc .in{padding:7px 8px 8px}.rc .l{font-size:9.5px;margin:1px 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc .f{display:block;padding-top:6px}.rc .f b{font-size:11.5px;white-space:nowrap}.rc .f b span{font-size:9px}.rc .f .btn{display:block;text-align:center;margin-top:6px;padding:5px 0;font-size:10.5px;white-space:nowrap}
     .hero{padding:120px 0 70px}.hero h1{font-size:34px}.hero p{font-size:16px}.hero .lead{font-size:18px}
     section{padding:72px 0}#xodimlar{padding-top:104px}.rand{margin-top:6px;padding-top:16px}.randhead{margin-bottom:12px}.randhead h3{font-size:20px}.randhead p{font-size:12px}.team{padding-bottom:8px}.randhead .toolbar{margin:12px 0 0;padding:0}.head h2{font-size:36px}.head{margin-bottom:24px}
     .grid{grid-template-columns:1fr}
@@ -334,7 +366,6 @@
         <div class="eyebrow">Bizning jamoa</div>
         <h2>Kimdan dacha <em>olasiz?</em></h2>
       </div>
-      <p>Menejerni surib tanlang. O'rtadagisini bossangiz — uning barcha dachalari ochiladi.</p>
     </div>
     <div class="slider">
       <button class="arrow l" id="sl" aria-label="Chapga">←</button>
@@ -434,6 +465,8 @@ const $ = s => document.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const toza = v => String(v ?? "").replace(/^@/, "").trim();
 /* Narx: 1200000 -> 1.200.000 */
+const narxBor = d => /\d/.test(String(d.narx ?? ""));
+const narxQisqa = d => narxBor(d) ? `${narxF(d.narx)} so'm` : "Kelishamiz";
 const narxF = v => { const d = String(v ?? "").replace(/\D/g, ""); return d ? d.replace(/\B(?=(\d{3})+(?!\d))/g, ".") : esc(v); };
 let xodimlar = [], dachalar = [];
 const byId = id => xodimlar.find(x => x.id === id);
@@ -447,6 +480,48 @@ try {
 } catch (e) { console.warn("Supabase ulanmadi", e); }
 const DEMO = !sb;
 let demoUser = null;
+
+/* Har bir brauzerning o'z raqami (ro'yxatdan o'tmasdan layk/obuna uchun) */
+const qurilma = (() => {
+  const yangi = () => (crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)));
+  try { let q = localStorage.getItem("de_qurilma"); if (!q){ q = yangi(); localStorage.setItem("de_qurilma", q); } return q; } catch { return yangi(); }
+})();
+const demoL = new Set(["d1|a", "d1|b", "d2|a", "d5|c"]), demoO = new Set(["azamat|a", "azamat|b", "golib|a"]);
+let reak = { layk:{}, obuna:{}, qongiroq:{}, meniki:new Set(), obunam:new Set() };
+const demoQ = new Set(["d1|a", "d1|b", "d1|c", "d3|a"]);
+const qSoni = id => +(reak.qongiroq[String(id)] || 0);
+const qMatn = (id, qisqa) => `<span class="qs" data-qsoni="${esc(id)}"${qSoni(id) ? "" : " hidden"}>📞 <b>${qSoni(id)}</b> ${qisqa ? "ta qo'ng'iroq" : "kishi qo'ng'iroq qildi"}</span>`;
+async function qongiroqBos(id){
+  try {
+    const n = await api.qongiroq(id); reak.qongiroq[id] = n;
+    document.querySelectorAll(`[data-qsoni="${CSS.escape(id)}"]`).forEach(e => { e.hidden = false; e.querySelector("b").textContent = n; });
+  } catch (e) { console.warn("qongiroq", e); }
+}
+const lSoni = id => +(reak.layk[String(id)] || 0), oSoni = id => +(reak.obuna[String(id)] || 0);
+const laykBtn = (d, katta) => `<button class="lk${katta ? " katta" : ""}${reak.meniki.has(String(d.id)) ? " on" : ""}" data-layk="${esc(d.id)}" aria-label="Layk"><i>♥</i><span data-lsoni="${esc(d.id)}">${lSoni(d.id)}</span></button>`;
+const obunaBtn = (x, chip) => { const on = reak.obunam.has(String(x.id)); return `<button class="ob${chip ? " chip" : ""}${on ? " on" : ""}" data-obuna="${esc(x.id)}">${on ? "✓ Obunasiz" : "＋ Obuna bo'lish"} · <span data-osoni="${esc(x.id)}">${oSoni(x.id)}</span></button>`; };
+async function reakYukla(){
+  try { const r = await api.reaksiyalar(); reak = { layk:r.layk || {}, obuna:r.obuna || {}, qongiroq:r.qongiroq || {}, meniki:new Set((r.meniki || []).map(String)), obunam:new Set((r.obunam || []).map(String)) }; }
+  catch (e) { console.warn("reaksiyalar", e); }
+}
+async function laykBos(el){
+  const id = el.dataset.layk, edi = reak.meniki.has(id);
+  // darhol ko'rsatamiz, keyin serverdan aniq son keladi
+  const qoy = (bor, soni) => { bor ? reak.meniki.add(id) : reak.meniki.delete(id); reak.layk[id] = soni;
+    document.querySelectorAll(`[data-layk="${CSS.escape(id)}"]`).forEach(b => b.classList.toggle("on", bor));
+    document.querySelectorAll(`[data-lsoni="${CSS.escape(id)}"]`).forEach(b => b.textContent = soni); };
+  qoy(!edi, lSoni(id) + (edi ? -1 : 1));
+  if (!edi){ el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+  try { const r = await api.layk(id); qoy(r.bor, r.soni); } catch (e) { qoy(edi, lSoni(id) + (edi ? 1 : -1)); }
+}
+async function obunaBos(el){
+  const id = el.dataset.obuna, edi = reak.obunam.has(id);
+  const qoy = (bor, soni) => { bor ? reak.obunam.add(id) : reak.obunam.delete(id); reak.obuna[id] = soni;
+    document.querySelectorAll(`[data-obuna="${CSS.escape(id)}"]`).forEach(b => { b.classList.toggle("on", bor); b.firstChild.textContent = bor ? "✓ Obunasiz · " : "＋ Obuna bo'lish · "; });
+    document.querySelectorAll(`[data-osoni="${CSS.escape(id)}"]`).forEach(b => b.textContent = soni); };
+  qoy(!edi, oSoni(id) + (edi ? -1 : 1));
+  try { const r = await api.obuna(id); qoy(r.bor, r.soni); if (r.bor) xabar("Obuna bo'ldingiz ✓"); } catch (e) { qoy(edi, oSoni(id) + (edi ? 1 : -1)); }
+}
 
 const api = {
   async hammasi(){
@@ -500,6 +575,27 @@ const api = {
   async barchaPostlar(){
     if (DEMO) return DEMO_D.map(d => ({ ...d, user_id:d.xodim, photo_url:d.photo }));
     const { data, error } = await sb.from("posts").select("*").order("created_at", { ascending:false });
+    if (error) throw error; return data;
+  },
+  /* Layk va obuna — mijoz ro'yxatdan o'tmaydi, brauzer o'z "qurilma" raqami bilan */
+  async reaksiyalar(){
+    if (DEMO) return { layk:Object.fromEntries([...demoL].reduce((m, k) => { const p = k.split("|")[0]; m.set(p, (m.get(p) || 0) + 1); return m; }, new Map())), obuna:Object.fromEntries([...demoO].reduce((m, k) => { const p = k.split("|")[0]; m.set(p, (m.get(p) || 0) + 1); return m; }, new Map())), meniki:[...demoL].filter(k => k.endsWith("|" + qurilma)).map(k => k.split("|")[0]), obunam:[...demoO].filter(k => k.endsWith("|" + qurilma)).map(k => k.split("|")[0]), qongiroq:[...demoQ].reduce((o, k) => { const p = k.split("|")[0]; o[p] = (o[p] || 0) + 1; return o; }, {}) };
+    const { data, error } = await sb.rpc("reaksiyalar", { p_qurilma:qurilma });
+    if (error) throw error; return data;
+  },
+  async qongiroq(pid){
+    if (DEMO){ demoQ.add(pid + "|" + qurilma); return [...demoQ].filter(z => z.startsWith(pid + "|")).length; }
+    const { data, error } = await sb.rpc("qongiroq", { p_post:+pid, p_qurilma:qurilma });
+    if (error) throw error; return data;
+  },
+  async layk(pid){
+    if (DEMO){ const k = pid + "|" + qurilma, bor = !demoL.has(k); bor ? demoL.add(k) : demoL.delete(k); return { bor, soni:[...demoL].filter(z => z.startsWith(pid + "|")).length }; }
+    const { data, error } = await sb.rpc("layk", { p_post:+pid, p_qurilma:qurilma });
+    if (error) throw error; return data;
+  },
+  async obuna(xid){
+    if (DEMO){ const k = xid + "|" + qurilma, bor = !demoO.has(k); bor ? demoO.add(k) : demoO.delete(k); return { bor, soni:[...demoO].filter(z => z.startsWith(xid + "|")).length }; }
+    const { data, error } = await sb.rpc("obuna", { p_xodim:xid, p_qurilma:qurilma });
     if (error) throw error; return data;
   },
   /* Boss amallari — server funksiyasi orqali (maxfiy kalit serverda qoladi) */
@@ -594,13 +690,13 @@ function renderTeam(){
     return `<div class="member" data-id="${esc(x.id)}">
       <div class="ring"><div class="avatar">${yuz(x)}</div></div>
       <span class="label"><b>${esc(x.ism)}dan</b><small>dacha oling</small></span>
-      <div class="meta">${esc(x.lavozim)} · ${n} ta dacha</div>
+      <div class="meta">${n} ta dacha · <span data-osoni="${esc(x.id)}">${oSoni(x.id)}</span> obunachi</div>
     </div>`;
   }).join("") : `<p class="empty" style="flex:1">Xodimlar hali qo'shilmagan</p>`;
 }
 function renderToolbar(){
   $("#toolbar").innerHTML = tanlangan === "all" ? "" :
-    `<button class="chip on" data-tanla="all">← Random dachalarga qaytish</button>`;
+    `<button class="chip on" data-tanla="all">← Random dachalarga qaytish</button>${byId(tanlangan) ? obunaBtn(byId(tanlangan), true) : ""}`;
 }
 function shuffle(a){ a = a.slice(); for (let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
 
@@ -608,11 +704,12 @@ const telRaqam = x => String(x.tel || "").replace(/[^\d+]/g, "") || "+9989514755
 function kichikKarta(d){
   const x = byId(d.xodim), i = dachalar.indexOf(d);
   return `<div class="rc" data-bron="${i}">
-    <div class="photo">${dachaRasm(d, i)}<div class="owner">${mini(x)}${esc(x.ism)}ning varianti</div>${(d.rasmlar || []).length > 1 ? `<span class="soni">${d.rasmlar.length} rasm</span>` : ""}</div>
+    <div class="photo">${dachaRasm(d, i)}<div class="owner">${mini(x)}${esc(x.ism)}ning varianti</div>${laykBtn(d)}${(d.rasmlar || []).length > 1 ? `<span class="soni">${d.rasmlar.length} rasm</span>` : ""}</div>
     <div class="in">
       <h4>${esc(d.nomi)}</h4>
       <div class="l">${esc(d.joy)}${kishi(d)}</div>
-      <div class="f"><b>${narxF(d.narx)} so'm<span>1 sutka</span></b><a class="btn btn-line" href="tel:${telRaqam(x)}">📞 Telefon qilish</a></div>
+      ${qMatn(d.id, true)}
+      <div class="f"><b${narxBor(d) ? "" : ' class="kel"'}>${narxBor(d) ? `${narxF(d.narx)} so'm<span>1 sutka</span>` : `Kelishamiz<span>narx kelishiladi</span>`}</b><a class="btn btn-line" href="tel:${telRaqam(x)}" data-qpost="${esc(d.id)}">📞 Telefon qilish</a></div>
     </div>
   </div>`;
 }
@@ -772,7 +869,10 @@ function tanla(id, siljit = true){
   if (siljit) $("#dachalar").scrollIntoView({ behavior:"smooth" });
 }
 document.addEventListener("click", e => {
+  const lk = e.target.closest("[data-layk]"); if (lk){ e.stopPropagation(); return laykBos(lk); }
+  const ob = e.target.closest("[data-obuna]"); if (ob){ e.stopPropagation(); return obunaBos(ob); }
   const t = e.target.closest("[data-tanla]"); if (t) tanla(t.dataset.tanla);
+  const q = e.target.closest("a[data-qpost]"); if (q) qongiroqBos(q.dataset.qpost);
   if (e.target.closest('a[href^="tel:"]')) return;
   const b = e.target.closest("[data-bron]"); if (b) bron(+b.dataset.bron);
 });
@@ -782,7 +882,8 @@ document.addEventListener("click", e => {
 function galereya(d){
   const r = d.rasmlar || [];
   if (!r.length) return "";
-  return `<div class="gal"><div class="galtrack">${r.map(u => `<img src="${esc(u)}" alt="${esc(d.nomi)}" loading="lazy">`).join("")}</div>
+  return `<div class="gal"><div class="galtrack">${r.map((u, k) => `<img src="${esc(u)}" alt="${esc(d.nomi)}" loading="lazy" data-ekran="${k}">`).join("")}</div>
+    <div class="galkat">⤢ To'liq ekran</div>
     ${r.length > 1 ? `<div class="galsoni">1 / ${r.length}</div>` : ""}</div>`;
 }
 function bron(i){
@@ -790,10 +891,11 @@ function bron(i){
   $("#box").innerHTML = `
     <button class="x" data-yop>✕</button>
     ${galereya(d)}
-    <div class="who">${mini(x)}<div><small>Menejeringiz</small>${esc(x.ism)}</div></div>
-    <h3>${esc(d.nomi)}</h3>
-    <div class="sub">${esc(d.joy)} · ${narxF(d.narx)} so'm / sutka</div>
+    <div class="who">${mini(x)}<div><small>Menejeringiz</small>${esc(x.ism)}<div class="obq">${obunaBtn(x)}</div></div></div>
+    <div class="sarlavha"><h3>${esc(d.nomi)}</h3>${laykBtn(d, true)}</div>
+    <div class="sub">${esc(d.joy)} · ${narxBor(d) ? `${narxF(d.narx)} so'm / sutka` : "Narxi: kelishamiz"}</div>
     ${(d.qulay || []).length ? `<div class="feat">${d.qulay.map(q => `<span>${esc(q)}</span>`).join("")}</div>` : ""}
+    ${qMatn(d.id)}
     ${aloqa(d, x)}`;
   const gt = $("#box .galtrack"), gs = $("#box .galsoni");
   if (gt && gs) gt.addEventListener("scroll", () => { gs.textContent = `${Math.round(gt.scrollLeft / gt.clientWidth) + 1} / ${gt.children.length}`; });
@@ -801,16 +903,34 @@ function bron(i){
 }
 /* Mijoz to'g'ridan-to'g'ri profil egasiga yozadi yoki qo'ng'iroq qiladi */
 function aloqa(d, x){
-  const matn = `Salom ${x.ism}! Saytda "${d.nomi}" dachasini ko'rdim (${d.joy}, ${narxF(d.narx)} so'm). Bo'sh kunlari bormi?`;
+  const matn = `Salom ${x.ism}! Saytda "${d.nomi}" dachasini ko'rdim (${d.joy}, ${narxBor(d) ? narxF(d.narx) + " so'm" : "narxi kelishiladi"}). Bo'sh kunlari bormi?`;
   const tg = toza(x.tg), tel = String(x.tel || "").replace(/[^\d+]/g, "");
   const ofis = "+998951475555";
   return `<div class="aloqa">
     ${tg ? `<a class="btn btn-main" target="_blank" rel="noopener" href="https://t.me/${encodeURIComponent(tg)}?text=${encodeURIComponent(matn)}">✈️ Telegramda yozish</a>` : ""}
-    ${tel ? `<a class="btn ${tg ? "btn-line" : "btn-main"}" href="tel:${tel}">📞 Qo'ng'iroq qilish · ${esc(x.tel)}</a>` : ""}
-    ${!tg && !tel ? `<a class="btn btn-main" href="tel:${ofis}">📞 Qo'ng'iroq qilish · +998 95 147 55 55</a>` : ""}
+    ${tel ? `<a class="btn ${tg ? "btn-line" : "btn-main"}" href="tel:${tel}" data-qpost="${esc(d.id)}">📞 Qo'ng'iroq qilish · ${esc(x.tel)}</a>` : ""}
+    ${!tg && !tel ? `<a class="btn btn-main" href="tel:${ofis}" data-qpost="${esc(d.id)}">📞 Qo'ng'iroq qilish · +998 95 147 55 55</a>` : ""}
     <p class="sub" style="text-align:center;margin-top:4px">${esc(x.ism)} bilan to'g'ridan-to'g'ri bog'lanasiz</p>
   </div>`;
 }
+/* Rasmni to'liq ekranda ko'rish */
+function ekranOch(rasmlar, k){
+  let e = $("#ekran");
+  if (!e){ e = document.createElement("div"); e.id = "ekran"; document.body.appendChild(e);
+    e.addEventListener("click", ev => { if (ev.target.closest("[data-eyop]") || ev.target === e) e.classList.remove("show"); }); }
+  e.innerHTML = `<button class="ex" data-eyop>✕</button><div class="etrack">${rasmlar.map(u => `<div class="eslide"><img src="${esc(u)}" alt=""></div>`).join("")}</div>${rasmlar.length > 1 ? `<div class="esoni">${k + 1} / ${rasmlar.length}</div>` : ""}`;
+  e.classList.add("show");
+  const t = e.querySelector(".etrack"), sn = e.querySelector(".esoni");
+  t.scrollLeft = t.clientWidth * k;
+  t.addEventListener("scroll", () => { if (sn) sn.textContent = `${Math.round(t.scrollLeft / t.clientWidth) + 1} / ${rasmlar.length}`; });
+}
+let joriyRasmlar = [];
+document.addEventListener("click", ev => {
+  const im = ev.target.closest("#box [data-ekran]") || (ev.target.closest("#box .galkat") && $("#box [data-ekran]"));
+  if (!im) return;
+  const t = $("#box .galtrack"), k = ev.target.closest(".galkat") ? Math.round(t.scrollLeft / t.clientWidth) : +im.dataset.ekran;
+  ekranOch([...document.querySelectorAll("#box [data-ekran]")].map(i => i.getAttribute("src")), k);
+});
 function yop(){ $("#modal").classList.remove("show"); }
 $("#modal").addEventListener("click", e => { if (e.target.id === "modal" || e.target.closest("[data-yop]")) yop(); });
 
@@ -926,7 +1046,7 @@ async function kabinetKorsat(){
             <label class="fl">Dacha nomi *</label><input class="fi" id="dNomi" required maxlength="60" placeholder="Masalan: Chorvoq Villa">
             <label class="fl">Joylashuvi</label><input class="fi" id="dJoy" maxlength="60" placeholder="Bo'stonliq, Chorvoq">
             <div class="row3">
-              <div><label class="fl">Narxi (so'm/sutka)</label><input class="fi" id="dNarx" inputmode="numeric" maxlength="20" placeholder="1.200.000"></div>
+              <div><label class="fl">Narxi (so'm/sutka)</label><input class="fi" id="dNarx" inputmode="numeric" maxlength="20" placeholder="1.200.000"><label class="kelq"><input type="checkbox" id="dKel"> Kelishamiz</label></div>
               <div><label class="fl">Necha kishi</label><input class="fi" id="dOdam" type="number" min="1" max="500" placeholder="15"></div>
               <div><label class="fl">Xonalar</label><input class="fi" id="dXona" type="number" min="1" max="100" placeholder="4"></div>
             </div>
@@ -991,13 +1111,14 @@ async function kabinetKorsat(){
     }
     thumbsChiz();
   };
+  $("#dKel").onchange = e => { const n = $("#dNarx"); n.disabled = e.target.checked; if (e.target.checked) n.value = ""; n.placeholder = e.target.checked ? "Kelishamiz" : "1.200.000"; };
   $("#dNarx").oninput = e => { const d = e.target.value.replace(/\D/g, ""); e.target.value = d ? d.replace(/\B(?=(\d{3})+(?!\d))/g, ".") : ""; };
   $("#dForm").onsubmit = async e => {
     e.preventDefault(); const btn = $("#dForm button[type=submit]"); band(btn, "Joylanmoqda…");
     try {
       const ega = $("#dEga") ? $("#dEga").value : men.id;
       const p2 = {
-        nomi:$("#dNomi").value.trim(), joy:$("#dJoy").value.trim(), narx:$("#dNarx").value.trim(),
+        nomi:$("#dNomi").value.trim(), joy:$("#dJoy").value.trim(), narx:$("#dKel").checked ? "" : $("#dNarx").value.trim(),
         odam:+$("#dOdam").value || null, xona:+$("#dXona").value || null,
         qulay:$("#dQulay").value.split(",").map(s => s.trim()).filter(Boolean).slice(0, 12),
         photo_url:""
@@ -1018,7 +1139,7 @@ async function kabinetKorsat(){
 function postQator(d, k, egaIsm){
   return `<div class="myp">
     <div class="mph">${dachaRasm({ ...d, photo:d.photo_url }, k)}</div>
-    <div class="mpb"><b>${esc(d.nomi)}</b><span>${egaIsm ? esc(egaIsm) + " · " : ""}${esc(d.joy)} · ${narxF(d.narx)} so'm</span></div>
+    <div class="mpb"><b>${esc(d.nomi)}</b><span>${egaIsm ? esc(egaIsm) + " · " : ""}${esc(d.joy)} · ${narxQisqa(d)} · ♥ ${lSoni(d.id)} · 📞 ${qSoni(d.id)}</span></div>
     <button class="btn btn-line sm del" data-del="${esc(d.id)}">O'chirish</button>
   </div>`;
 }
@@ -1189,7 +1310,7 @@ function xodimTahrir(x, keyin){
 
 /* ---------- Yuklash va manzil (#kabinet, #x-...) ---------- */
 async function yangila(){
-  try { const r = await api.hammasi(); xodimlar = r.x; dachalar = r.d; }
+  try { const [r] = await Promise.all([api.hammasi(), reakYukla()]); xodimlar = r.x; dachalar = r.d; }
   catch (e) { console.error(e); $("#xato").textContent = "Ma'lumotlarni yuklab bo'lmadi. Internetni tekshiring yoki birozdan so'ng qayta oching."; $("#xato").hidden = false; }
   if (tanlangan !== "all" && !byId(tanlangan)) tanlangan = "all";
   const joy = team.scrollLeft;
