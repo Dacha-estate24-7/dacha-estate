@@ -12,7 +12,7 @@
 <meta property="og:description" content="Basseynli dachalar sutkalik ijaraga: Chorvoq, Bo'stonliq, Chimyon. Menejerni tanlang va 5 daqiqada bron qiling.">
 <meta property="og:url" content="https://dacha-estate24-7.github.io/dacha-estate/">
 <meta name="theme-color" content="#ffffff">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"DACHA ESTATE 24/7","url":"https://dacha-estate24-7.github.io/dacha-estate/","description":"Toshkent viloyatida dacha arendasi — Chorvoq, Bo'stonliq, Chimyon. Аренда дач посуточно.","areaServed":"Toshkent viloyati","openingHours":"Mo-Su 00:00-23:59"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"DACHA ESTATE 24/7","url":"https://dacha-estate24-7.github.io/dacha-estate/","description":"Toshkent viloyatida dacha arendasi — Chorvoq, Bo'stonliq, Chimyon. Аренда дач посуточно.","areaServed":"Toshkent viloyati","openingHours":"Mo-Su 00:00-23:59","telephone":"+998951475555"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@800;900&family=Lora:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
@@ -253,6 +253,20 @@
   .box label.btn{display:inline-flex;margin:0;font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink);width:auto}
   .box .tamal .btn{width:auto;margin-top:0}
   .box .avup .mini.huge{width:80px;height:80px}
+  .thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+  .thumbs:empty{display:none}
+  .th{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden}
+  .th img{width:100%;height:100%;object-fit:cover}
+  .th button{position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;border:none;background:rgba(0,0,0,.6);color:#fff;font-size:11px;cursor:pointer}
+  .th .asos{position:absolute;left:3px;bottom:3px;background:rgba(0,0,0,.6);color:#fff;font-size:9px;padding:1px 6px;border-radius:6px}
+  .gal{position:relative;margin:-34px -30px 18px;border-radius:28px 28px 0 0;overflow:hidden}
+  .galtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .galtrack::-webkit-scrollbar{display:none}
+  .galtrack img{flex:0 0 100%;width:100%;height:260px;object-fit:cover;scroll-snap-align:start}
+  .galsoni{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;padding:3px 10px;border-radius:999px}
+  .soni{position:absolute;right:10px;bottom:10px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:3px 9px;border-radius:999px}
+  .box .feat{margin:4px 0 6px}
+  .box .x{z-index:5;background:rgba(255,255,255,.92)}
   .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:80;background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
   .toast.show{opacity:1;transform:translate(-50%,0)}.toast.err{background:#b3392b}.toast.warn{background:#7a6236}
 
@@ -269,7 +283,7 @@
   }
   @media(max-width:600px){
     .wrap{padding:0 20px}
-    .rows{gap:10px}.track{gap:10px}.rc{flex-basis:168px;border-radius:16px}.rc .photo{height:92px}.rc .owner{left:6px;top:6px;font-size:9.5px;padding:2px 9px 2px 2px;gap:5px}.rc .owner .mini{width:18px;height:18px;font-size:9px}.rc h4{font-size:14px}.rc .in{padding:9px 10px 10px}.rc .l{font-size:10px;margin:2px 0 7px}.rc .f{padding-top:7px}.rc .f b{font-size:12px}.rc .f b span{font-size:9.5px}.rc .f .btn{padding:5px 10px;font-size:11px}
+    .gal{margin:-28px -20px 16px}.galtrack img{height:220px}.rows{gap:10px}.track{gap:10px}.rc{flex-basis:168px;border-radius:16px}.rc .photo{height:92px}.rc .owner{left:6px;top:6px;font-size:9.5px;padding:2px 9px 2px 2px;gap:5px}.rc .owner .mini{width:18px;height:18px;font-size:9px}.rc h4{font-size:14px}.rc .in{padding:9px 10px 10px}.rc .l{font-size:10px;margin:2px 0 7px}.rc .f{padding-top:7px}.rc .f b{font-size:12px}.rc .f b span{font-size:9.5px}.rc .f .btn{padding:5px 10px;font-size:11px}
     .hero{padding:120px 0 70px}.hero h1{font-size:34px}.hero p{font-size:16px}.hero .lead{font-size:18px}
     section{padding:72px 0}#xodimlar{padding-top:104px}.rand{margin-top:6px;padding-top:16px}.randhead{margin-bottom:12px}.randhead h3{font-size:20px}.randhead p{font-size:12px}.team{padding-bottom:8px}.randhead .toolbar{margin:12px 0 0;padding:0}.head h2{font-size:36px}.head{margin-bottom:24px}
     .grid{grid-template-columns:1fr}
@@ -345,7 +359,7 @@
 <footer id="aloqa">
   <div class="wrap">
     <div>DACHA <em style="color:var(--gold)">ESTATE</em> 24/7 — premium dacha arendasi</div>
-    <div>+998 90 000 00 00 · Telegram: @dachauz · <a href="#kabinet" style="text-decoration:underline">Xodimlar kabineti</a></div>
+    <div>Murojaat uchun: <a href="tel:+998951475555" style="font-weight:600;color:var(--ink)">+998 95 147 55 55</a> · <a href="#kabinet" style="text-decoration:underline">Xodimlar kabineti</a></div>
   </div>
 </footer>
 
@@ -434,7 +448,7 @@ const api = {
     if (p.error || q.error) throw (p.error || q.error);
     const x = p.data.map(r => ({ id:r.id, ism:r.ism, lavozim:r.lavozim, tel:r.tel, tg:r.tg, photo:r.photo_url }));
     const d = q.data.filter(r => x.some(k => k.id === r.user_id)).map(r => ({
-      id:r.id, xodim:r.user_id, nomi:r.nomi, joy:r.joy, narx:r.narx, odam:r.odam, xona:r.xona, qulay:r.qulay || [], photo:r.photo_url }));
+      id:r.id, xodim:r.user_id, nomi:r.nomi, joy:r.joy, narx:r.narx, odam:r.odam, xona:r.xona, qulay:r.qulay || [], photo:r.photo_url, rasmlar:(r.rasmlar && r.rasmlar.length) ? r.rasmlar : (r.photo_url ? [r.photo_url] : []) }));
     return { x, d };
   },
   async kim(){
@@ -464,7 +478,7 @@ const api = {
     if (error) throw error; return data;
   },
   async postQosh(id, p){
-    if (DEMO){ DEMO_D.unshift({ id:"d" + Date.now(), xodim:id, ...p, photo:p.photo_url }); return; }
+    if (DEMO){ DEMO_D.unshift({ id:"d" + Date.now(), xodim:id, ...p, photo:p.photo_url, rasmlar:p.rasmlar || [] }); return; }
     const { error } = await sb.from("posts").insert({ ...p, user_id:id });
     if (error) throw error;
   },
@@ -583,7 +597,7 @@ function shuffle(a){ a = a.slice(); for (let i = a.length-1; i > 0; i--){ const 
 function kichikKarta(d){
   const x = byId(d.xodim), i = dachalar.indexOf(d);
   return `<div class="rc" data-bron="${i}">
-    <div class="photo">${dachaRasm(d, i)}<div class="owner">${mini(x)}${esc(x.ism)}ning varianti</div></div>
+    <div class="photo">${dachaRasm(d, i)}<div class="owner">${mini(x)}${esc(x.ism)}ning varianti</div>${(d.rasmlar || []).length > 1 ? `<span class="soni">${d.rasmlar.length} rasm</span>` : ""}</div>
     <div class="in">
       <h4>${esc(d.nomi)}</h4>
       <div class="l">${esc(d.joy)}${kishi(d)}</div>
@@ -620,7 +634,7 @@ function renderGrid(){
   $("#grid").innerHTML = list.length ? list.map(d => {
     const i = dachalar.indexOf(d);
     return `<div class="dacha">
-      <div class="photo">${dachaRasm(d, i)}<div class="owner">${mini(x)}${esc(x.ism)}ning varianti</div></div>
+      <div class="photo" data-bron="${i}" style="cursor:pointer">${dachaRasm(d, i)}<div class="owner">${mini(x)}${esc(x.ism)}ning varianti</div>${(d.rasmlar || []).length > 1 ? `<span class="soni">${d.rasmlar.length} rasm</span>` : ""}</div>
       <div class="body">
         <h3>${esc(d.nomi)}</h3>
         <div class="loc">${esc(d.joy)}${kishi(d)}${d.xona ? ` · ${esc(d.xona)} xona` : ""}</div>
@@ -696,13 +710,22 @@ document.addEventListener("click", e => {
 });
 
 /* ---------- Bron qilish ---------- */
+/* Dachaning rasmlari — barmoq bilan suriladi */
+function galereya(d){
+  const r = d.rasmlar || [];
+  if (!r.length) return "";
+  return `<div class="gal"><div class="galtrack">${r.map(u => `<img src="${esc(u)}" alt="${esc(d.nomi)}" loading="lazy">`).join("")}</div>
+    ${r.length > 1 ? `<div class="galsoni">1 / ${r.length}</div>` : ""}</div>`;
+}
 function bron(i){
   const d = dachalar[i], x = byId(d.xodim);
   $("#box").innerHTML = `
     <button class="x" data-yop>✕</button>
+    ${galereya(d)}
     <div class="who">${mini(x)}<div><small>Menejeringiz</small>${esc(x.ism)}</div></div>
     <h3>${esc(d.nomi)}</h3>
     <div class="sub">${esc(d.joy)} · ${esc(d.narx)} so'm / sutka</div>
+    ${(d.qulay || []).length ? `<div class="feat">${d.qulay.map(q => `<span>${esc(q)}</span>`).join("")}</div>` : ""}
     <form id="bronForm">
       <label>Ismingiz</label><input required id="fIsm" placeholder="Masalan: Alisher">
       <label>Telefon raqam</label><input required id="fTel" type="tel" placeholder="+998 __ ___ __ __">
@@ -713,6 +736,8 @@ function bron(i){
       <button class="btn btn-main" type="submit">${esc(x.ism)}ga so'rov yuborish</button>
     </form>`;
   $("#bronForm").addEventListener("submit", e => { e.preventDefault(); yubor(i); });
+  const gt = $("#box .galtrack"), gs = $("#box .galsoni");
+  if (gt && gs) gt.addEventListener("scroll", () => { gs.textContent = `${Math.round(gt.scrollLeft / gt.clientWidth) + 1} / ${gt.children.length}`; });
   $("#modal").classList.add("show");
 }
 function yubor(i){
@@ -836,9 +861,10 @@ async function kabinetKorsat(){
           <h3>Yangi dacha qo'shish</h3>
           <form id="dForm">
             <label class="rasmtan" id="dRasmBox">
-              <input type="file" id="dRasm" accept="image/*" hidden>
-              <span id="dRasmTxt">＋ Dacha rasmini tanlang</span>
+              <input type="file" id="dRasm" accept="image/*" multiple hidden>
+              <span id="dRasmTxt">＋ Dacha rasmlarini tanlang (10 tagacha)</span>
             </label>
+            <div class="thumbs" id="dThumbs"></div>
             ${egaTanlov}
             <label class="fl">Dacha nomi *</label><input class="fi" id="dNomi" required maxlength="60" placeholder="Masalan: Chorvoq Villa">
             <label class="fl">Joylashuvi</label><input class="fi" id="dJoy" maxlength="60" placeholder="Bo'stonliq, Chorvoq">
@@ -890,14 +916,23 @@ async function kabinetKorsat(){
   };
 
   // Dacha rasmi va posti
-  let dRasm = null;
+  let dRasmlar = [];
+  const thumbsChiz = () => {
+    const box = $("#dRasmBox");
+    if (dRasmlar.length){
+      box.style.backgroundImage = `url(${dRasmlar[0].url})`; box.classList.add("bor");
+      $("#dRasmTxt").textContent = dRasmlar.length < 10 ? `＋ Yana rasm qo'shish (${dRasmlar.length}/10)` : "10/10 rasm";
+    } else { box.style.backgroundImage = ""; box.classList.remove("bor"); $("#dRasmTxt").textContent = "＋ Dacha rasmlarini tanlang (10 tagacha)"; }
+    $("#dThumbs").innerHTML = dRasmlar.map((r, i) => `<div class="th"><img src="${r.url}" alt="">${i === 0 ? `<span class="asos">Asosiy</span>` : ""}<button type="button" data-rx="${i}" aria-label="Olib tashlash">✕</button></div>`).join("");
+    $("#dThumbs").querySelectorAll("[data-rx]").forEach(b => b.onclick = () => { dRasmlar.splice(+b.dataset.rx, 1); thumbsChiz(); });
+  };
   $("#dRasm").onchange = async e => {
-    const f = e.target.files[0]; if (!f) return;
-    try {
-      dRasm = await siqish(f, 1400);
-      $("#dRasmBox").style.backgroundImage = `url(${URL.createObjectURL(dRasm)})`;
-      $("#dRasmBox").classList.add("bor"); $("#dRasmTxt").textContent = "Rasmni almashtirish";
-    } catch (er) { xabar(er.message, "err"); }
+    const fayllar = [...e.target.files].slice(0, 10 - dRasmlar.length); e.target.value = "";
+    for (const f of fayllar){
+      try { const blob = await siqish(f, 1400); dRasmlar.push({ blob, url:URL.createObjectURL(blob) }); }
+      catch (er) { xabar(er.message, "err"); }
+    }
+    thumbsChiz();
   };
   $("#dForm").onsubmit = async e => {
     e.preventDefault(); const btn = $("#dForm button[type=submit]"); band(btn, "Joylanmoqda…");
@@ -909,7 +944,12 @@ async function kabinetKorsat(){
         qulay:$("#dQulay").value.split(",").map(s => s.trim()).filter(Boolean).slice(0, 12),
         photo_url:""
       };
-      if (dRasm) p2.photo_url = await api.rasmYukla(ega, dRasm, "dacha");
+      p2.rasmlar = [];
+      for (let k = 0; k < dRasmlar.length; k++){
+        btn.textContent = `Rasm yuklanmoqda ${k + 1}/${dRasmlar.length}…`;
+        p2.rasmlar.push(await api.rasmYukla(ega, dRasmlar[k].blob, "dacha"));
+      }
+      p2.photo_url = p2.rasmlar[0] || "";
       await api.postQosh(ega, p2);
       xabar("Dacha saytga qo'shildi"); await yangila(); await kabinetKorsat();
     } catch (er) { xabar("Qo'shilmadi: " + er.message, "err"); bosh(btn); }
