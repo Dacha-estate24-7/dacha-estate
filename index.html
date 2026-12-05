@@ -450,8 +450,28 @@
    Musiqa Web Audio orqali chalinadi: iPhone'da telefon "jim" rejimida bo'lsa — ovoz chiqmaydi,
    ovoz yoqilgan bo'lsa — chiqadi. "salom.mp3" bo'lsa o'sha, bo'lmasa saytning o'z ohangi. */
 (function(){
-  var s = document.getElementById("salom");
-  try { if (sessionStorage.getItem("de_salom")) { s.remove(); return; } } catch (e) {}
+  var asl = document.getElementById("salom").outerHTML;   // qayta ko'rsatish uchun nusxa
+  var s;
+  // xodim kabineti yoki aniq xodim havolasi bilan ochilsa — animatsiyasiz
+  if (/^#(kabinet|x-)/.test(location.hash)) { document.getElementById("salom").remove(); }
+  else boshla();
+  // sayt telefon xotirasida qolib, 1 kundan keyin qaytilsa — animatsiya yana chiqadi
+  var KUN = 24*60*60*1000, ketdi = 0;
+  function qaytdi(){
+    if (document.getElementById("salom")) return;
+    if (/^#(kabinet|x-)/.test(location.hash)) return;
+    var m = document.getElementById("modal"); if (m && m.classList.contains("show")) return;
+    document.body.insertAdjacentHTML("afterbegin", asl); window.scrollTo(0, 0); boshla();
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) ketdi = Date.now();
+    else if (ketdi && Date.now() - ketdi > KUN) qaytdi();
+  });
+  window.addEventListener("pagehide", function(){ ketdi = ketdi || Date.now(); });
+  window.addEventListener("pageshow", function(e){ if (e.persisted && ketdi && Date.now() - ketdi > KUN) qaytdi(); });
+
+  function boshla(){
+  s = document.getElementById("salom");
   document.documentElement.classList.add("salom-bor");
   var u = s.querySelector(".suchqun");
   for (var i = 0; i < 26; i++){
@@ -501,7 +521,6 @@
   var tugadi = false;
   function tugat(musiqa){
     if (tugadi) return; tugadi = true;
-    try { sessionStorage.setItem("de_salom", "1"); } catch (e) {}
     if (musiqa) ohang();
     var img = document.getElementById("sIkon"), dst = document.querySelector("#hdr .ikon");
     if (dst){
@@ -520,6 +539,7 @@
   setTimeout(ohang, 350);
   s.addEventListener("click", function(){ tugat(false); });  // bosilsa — darhol o'tadi
   setTimeout(function(){ tugat(false); }, 3000);             // o'zi avtomatik kirib ketadi
+  }
 })();
 </script>
 
